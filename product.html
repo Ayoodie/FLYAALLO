@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Product - FLYAALLO</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <h1>FLYAALLO</h1>
+  <a href="shop.html" class="btn btn-glass">Back</a>
+</header>
+
+<!-- PRODUCT SECTION -->
+<section class="product-page">
+
+  <!-- IMAGE -->
+  <div class="product-image">
+    <img id="product-img" onclick="zoomImage(this)">
+  </div>
+
+  <!-- INFO -->
+  <div class="product-info">
+    <h2 id="product-name"></h2>
+    <p id="product-price"></p>
+
+    <p class="desc">
+      Premium quality fashion wear designed for comfort, confidence and style.
+    </p>
+
+    <label>Size:</label>
+    <select id="size">
+      <option>S</option>
+      <option>M</option>
+      <option>L</option>
+      <option>XL</option>
+    </select>
+
+    <br><br>
+
+    <button onclick="addToCart()" class="btn btn-crazy">
+      Add to Cart 🛒
+    </button>
+  </div>
+
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>

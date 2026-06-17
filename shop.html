@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shop - FLYAALLO</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <h1>FLYAALLO</h1>
+
+  <div>
+    <a href="index.html" class="btn btn-glass">Home</a>
+    <button onclick="toggleDark()" class="btn btn-glass">🌙</button>
+    <button onclick="openCart()" class="btn btn-cart">🛒</button>
+  </div>
+</header>
+
+<!-- SHOP TITLE -->
+<section class="products">
+  <h2>Shop Collection</h2>
+
+ <div id="products" class="product-container"></div>
+</section>
+
+<!-- CART -->
+<div id="cart" class="cart"> 
+
+  <button onclick="closeCart()" class="btn btn-glass">Close</button>
+
+  <h2>Your Cart</h2>
+  <div id="cart-items"></div>
+
+  <h3>Total: ₦<span id="total">0</span></h3>
+
+  <button onclick="payNow()" class="btn btn-crazy">Pay Now</button>
+
+</div>
+
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout | FLYAALLO</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="checkout-box">
+
+    <h2>Customer Details</h2>
+
+    <div id="summary"></div>
+
+    <!-- DELIVERY NOTICE -->
+   <div class="delivery-info">
+
+    <h3>Luxury Delivery</h3>
+
+    <p>
+        🚚 <strong>Delivery Fee:</strong> ₦5,000
+    </p>
+
+    <p>
+        ⏳ <strong>Estimated Delivery:</strong> 2 - 5 Business Days
+    </p>
+
+    <small>
+        Every FLYAALLO order is carefully packaged and delivered with care.
+        Delivery times may vary depending on your location.
+    </small>
+
+</div>
+
+    <input type="text" id="name" placeholder="Full Name"><br><br>
+
+    <input type="text" id="phone" placeholder="Phone Number"><br><br>
+
+    <input type="text" id="address" placeholder="Delivery Address"><br><br>
+
+    <button onclick="proceedPayment()" class="btn btn-crazy">
+        Proceed to Payment
+    </button>
+
+</div>
+
+<button onclick="orderWhatsApp()" class="btn btn-glass">
+    Order via WhatsApp
+</button>
+
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

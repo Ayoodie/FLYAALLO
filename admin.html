@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard</title>
+
+<style>
+body{
+  font-family: Arial;
+  margin:0;
+  background:#f4f4f4;
+}
+
+header{
+  background:black;
+  color:white;
+  padding:15px;
+  text-align:center;
+}
+
+.stats{
+  display:flex;
+  justify-content:space-around;
+  margin:20px;
+}
+
+.box{
+  background:white;
+  padding:15px;
+  border-radius:10px;
+  width:30%;
+  text-align:center;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.order{
+  background:white;
+  margin:15px;
+  padding:15px;
+  border-radius:10px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.btn{
+  padding:8px 12px;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+  margin:5px;
+}
+
+.delivered{background:green;color:white;}
+.delete{background:red;color:white;}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>📊 AYO WEARS ADMIN</h2>
+</header>
+
+<div class="stats">
+  <div class="box">
+    <h3>Total Orders</h3>
+    <p id="total">0</p>
+  </div>
+
+  <div class="box">
+    <h3>Total Revenue</h3>
+    <p>₦<span id="revenue">0</span></p>
+  </div>
+
+  <div class="box">
+    <h3>Status</h3>
+    <p>Live</p>
+  </div>
+</div>
+
+<div id="orders"></div>
+
+<!-- SUPABASE CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+<script>
+
+// ==========================
+// 🔥 PUT YOUR SUPABASE KEYS HERE
+// ==========================
+const SUPABASE_URL = "PASTE_YOUR_PROJECT_URL_HERE";
+const SUPABASE_KEY = "PASTE_YOUR_ANON_KEY_HERE";
+
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+// ==========================
+// LOAD ORDERS
+// ==========================
+async function loadOrders(){
+
+  let { data, error } = await supabase
+    .from("orders")
+    .select("*")
+    .order("id", { ascending:false });
+
+  if(error){
+    console.log(error);
+    return;
+  }
+
+  let html = "";
+  let totalOrders = 0;
+  let revenue = 0;
+
+  data.forEach(o=>{
+    totalOrders++;
+
+    let items = JSON.parse(o.items || "[]");
+
+    let total = 0;
+
+    items.forEach(i=>{
+      total += i.price * i.qty;
+    });
+
+    revenue += total;
+
+    html += `
+      <div class="order">
+
+        <h3>${o.name}</h3>
+        <p>📞 ${o.phone}</p>
+        <p>📍 ${o.address}</p>
+        <p>💰 ₦${total}</p>
+        <p>🔖 ${o.reference}</p>
+
+        <button class="btn delivered" onclick="markDone('${o.id}')">
+          Delivered
+        </button>
+
+        <button class="btn delete" onclick="deleteOrder('${o.id}')">
+          Delete
+        </button>
+
+      </div>
+    `;
+  });
+
+  document.getElementById("orders").innerHTML = html;
+  document.getElementById("total").innerText = totalOrders;
+  document.getElementById("revenue").innerText = revenue;
+}
+
+// ==========================
+// MARK AS DELIVERED
+// ==========================
+async function markDone(id){
+  await supabase
+    .from("orders")
+    .update({status:"Delivered"})
+    .eq("id", id);
+
+  loadOrders();
+}
+
+// ==========================
+// DELETE ORDER
+// ==========================
+async function deleteOrder(id){
+  if(confirm("Delete this order?")){
+    await supabase
+      .from("orders")
+      .delete()
+      .eq("id", id);
+
+    loadOrders();
+  }
+}
+
+loadOrders();
+
+</script>
+
+</body>
+</html>
